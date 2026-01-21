@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الامتحان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container page">
+  <h2>امتحان تجريبي</h2>
+
+  <p>1) 5 + 5 = ؟</p>
+  <label><input type="radio" name="q1" value="10"> 10</label><br>
+  <label><input type="radio" name="q1" value="8"> 8</label><br><br>
+
+  <button class="btn" onclick="submitExam()">إنهاء الامتحان</button>
+</div>
+
+<script>
+const code = localStorage.getItem("studentCode");
+if(!code) location.href = "index.html";
+
+if(localStorage.getItem("done_" + code)){
+  alert("انت دخلت الامتحان قبل كده");
+  location.href = "platform.html";
+}
+
+function submitExam(){
+  const ans = document.querySelector('input[name="q1"]:checked');
+  let score = ans && ans.value==="10"?100:0;
+
+  let results = JSON.parse(localStorage.getItem("results")) || [];
+  results.push({ name: localStorage.getItem("studentName"), score: score });
+
+  localStorage.setItem("results", JSON.stringify(results));
+  localStorage.setItem("done_" + code,true);
+
+  alert("تم حفظ درجتك: " + score);
+  location.href="platform.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>المنصة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container page">
+  <h2 id="welcome"></h2>
+
+  <div class="cards">
+    <div class="card" onclick="goExam()">📝 الامتحان</div>
+    <div class="card" onclick="goCourses()">📚 الكورسات</div>
+    <div class="card" onclick="contactTeacher()">📱 التواصل مع المدرس</div>
+    <div class="card" id="adminBtn" onclick="goAdmin()">📊 درجات الطلاب</div>
+  </div>
+</div>
+
+<script>
+const role = localStorage.getItem("role");
+if(!role) location.href = "index.html";
+
+if(role === "student"){
+  document.getElementById("welcome").innerText =
+    "أهلًا " + localStorage.getItem("studentName") + " - " + localStorage.getItem("level");
+  document.getElementById("adminBtn").style.display = "none";
+
+  if(localStorage.getItem("resultsPublished")==="true"){
+    const results = JSON.parse(localStorage.getItem("results")) || [];
+    const myResult = results.find(r => r.name === localStorage.getItem("studentName"));
+    if(myResult){
+      alert("درجتك الآن: " + myResult.score);
+    }
+  }
+}
+
+if(role === "admin"){
+  document.getElementById("welcome").innerText = "مرحبًا بالمدير";
+}
+
+function goExam(){ window.location.href="exam.html"; }
+function goCourses(){ window.location.href="courses.html"; }
+function goAdmin(){ window.location.href="admin.html"; }
+
+function contactTeacher(){
+  if(confirm("هل تريد الانتقال إلى WhatsApp للتواصل مع المدرس؟")){
+    window.open("https://wa.me/201027793263","_blank");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<div class="container page">
+  <h2>📊 درجات الطلاب</h2>
+
+  <button class="btn" onclick="publishResults()">📢 إعلان الدرجات</button>
+
+  <table style="width:100%; margin-top:20px">
+    <tr>
+      <th>الترتيب</th>
+      <th>الاسم</th>
+      <th>الدرجة</th>
+    </tr>
+    <tbody id="table"></tbody>
+  </table>
+</div>
+
+<script>
+if(localStorage.getItem("role")!=="admin"){
+  document.body.innerHTML="<h2 style='text-align:center'>🚫 ممنوع الدخول</h2>";
+}
+
+let data = JSON.parse(localStorage.getItem("results")) || [];
+data.sort((a,b)=>b.score - a.score);
+
+const table = document.getElementById("table");
+
+function displayTable(){
+  table.innerHTML="";
+  data.forEach((d,i)=>{
+    let rank=i+1;
+    table.innerHTML += `<tr>
+      <td>${rank}</td>
+      <td>${d.name}</td>
+      <td>${d.score}</td>
+    </tr>`;
+  });
+}
+displayTable();
+
+function publishResults(){
+  if(confirm("هل تريد إعلان الدرجات للطلاب؟")){
+    localStorage.setItem("resultsPublished","true");
+    alert("تم إعلان الدرجات للطلاب!");
+  }
+}
+</script>

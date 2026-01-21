@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الكورسات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container page">
+  <h2>📚 الكورسات</h2>
+  <div class="cards" id="coursesContainer">
+    <!-- الكورسات هتظهر هنا تلقائي -->
+  </div>
+</div>
+
+<script>
+// قائمة الكورسات (هتعمل كل ملف PDF في فولدر pdfs)
+const courses = [
+  { title:"كورس الكيمياء – الصف الأول", file:"chemistry1.pdf", desc:"شرح أساسيات الكيمياء" },
+  { title:"كورس الكيمياء – الصف الثاني", file:"chemistry2.pdf", desc:"شرح التفاعلات الكيميائية" },
+  { title:"كورس الفيزياء – الصف الأول", file:"physics1.pdf", desc:"شرح قوانين الفيزياء" }
+];
+
+const container = document.getElementById("coursesContainer");
+
+courses.forEach(c => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <h3>${c.title}</h3>
+    <p>${c.desc}</p>
+    <a class="btn" href="pdfs/${c.file}" download>تحميل الملف</a>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
